@@ -164,6 +164,4 @@ Testing the endpoint from the Swagger UI:
 - Add live threat-intelligence updates
 - Extend the approach to other threat domains such as malware and fraud analytics
 
-## License
 
-No license specified yet. Consider adding one (for example MIT).
