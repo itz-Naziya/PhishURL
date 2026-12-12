@@ -15,6 +15,14 @@ PhishFusion classifies a URL as phishing or legitimate using only engineered lex
 - **REST API**: a `/predict` endpoint returns a label, a score and the extracted features.
 - **Local-first**: URLs are scored on your machine and not sent to third-party services.
 
+## Demo
+
+| Phishing URL blocked | Legitimate URL allowed |
+|---|---|
+| ![Extension blocking a phishing URL](assets/extension_phishing.png) | ![Extension allowing google.com](assets/extension_benign.png) |
+
+The extension flags the phishing URL with a score of about 0.77 in the popup (the warning page shows it rounded up to 0.99) and shows `google.com` as benign with a score of about 0.21.
+
 ## Repository Structure
 
 ```
@@ -46,6 +54,16 @@ PhishURL/
 5. **Training**: binary cross-entropy, Adam, learning-rate scheduling, batch normalization, dropout and L2 regularization, with early stopping on validation AUC or F1.
 6. **Serving**: the trained model sits behind a FastAPI/Uvicorn service. The extension sends the current URL to it and blocks the page when the score crosses the threshold (default 0.6).
 
+### Pipeline and Architecture
+
+![System flow diagram](assets/system_flow.png)
+
+![RefTABMNet model design](assets/model_design.png)
+
+### Feature Correlation
+
+![Feature correlation heatmap](assets/correlation_matrix.png)
+
 ## Results
 
 | Metric | Value |
@@ -64,6 +82,16 @@ Confusion matrix on the evaluation split:
 | **Actual phish** | 235 | 908 |
 
 Legitimate URLs concentrate at low phishing probability (about 0.0–0.2) and phishing URLs at high probability (about 0.9–1.0).
+
+![Metrics output](assets/metrics.png)
+
+| Confusion matrix | Prediction probability distribution |
+|---|---|
+| ![Confusion matrix](assets/confusion_matrix.png) | ![Prediction probability distribution](assets/probability_distribution.png) |
+
+| ROC curve | Precision-Recall curve |
+|---|---|
+| ![ROC curve](assets/roc_curve.png) | ![Precision-recall curve](assets/pr_curve.png) |
 
 ## Getting Started
 
@@ -118,6 +146,10 @@ Example response:
 }
 ```
 
+Testing the endpoint from the Swagger UI:
+
+![API test in Swagger UI](assets/api_test.png)
+
 ### Load the browser extension
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
@@ -132,3 +164,6 @@ Example response:
 - Add live threat-intelligence updates
 - Extend the approach to other threat domains such as malware and fraud analytics
 
+## License
+
+No license specified yet. Consider adding one (for example MIT).
